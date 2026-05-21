@@ -1,0 +1,277 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f6f8fb;
+  color: #1f2937;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.shell {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.topbar {
+  height: auto;
+  padding: 18px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.topbar h3 {
+  margin: 0 0 4px;
+}
+
+.content {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 20px 32px 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+  gap: 18px;
+}
+
+.workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panel {
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+}
+
+.panel .ant-card-head,
+.panel .ant-collapse-header {
+  min-height: 44px;
+}
+
+.ant-btn {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.ant-btn > span:not(.anticon) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ant-form-item {
+  margin-bottom: 14px;
+}
+
+.upload-icon {
+  margin: 0;
+  color: #1677ff;
+  font-size: 34px;
+}
+
+.preview,
+.task-block,
+.results {
+  margin-top: 14px;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.history {
+  min-width: 0;
+}
+
+.full {
+  width: 100%;
+}
+
+.model-select {
+  flex: 1 1 240px;
+  min-width: min(280px, 100%);
+}
+
+.training-monitor {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.1fr) minmax(260px, 0.9fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.empty-chart {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+  color: #6b7280;
+}
+
+.loss-chart svg {
+  width: 100%;
+  height: 240px;
+  display: block;
+}
+
+.loss-chart {
+  position: relative;
+}
+
+.chart-download {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 1;
+  width: 64px;
+  padding: 0 10px;
+  color: #4b5563;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.chart-download:not(:disabled):hover {
+  color: #1677ff;
+  border-color: #91caff;
+  background: #ffffff;
+}
+
+.chart-download:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+.loss-footer {
+  align-items: center;
+  min-width: 0;
+}
+
+.loss-actions {
+  justify-content: flex-end;
+}
+
+.table-actions {
+  max-width: 100%;
+}
+
+.history .ant-table-cell {
+  vertical-align: middle;
+}
+
+.history .ant-progress-text {
+  width: auto;
+  min-width: 30px;
+  font-size: 12px;
+}
+
+.loss-chart .axis-line,
+.loss-chart .tick-line {
+  stroke: #d1d5db;
+  stroke-width: 1;
+}
+
+.loss-chart .grid-line {
+  stroke: #edf2f7;
+  stroke-width: 1;
+}
+
+.loss-chart .axis-label {
+  fill: #6b7280;
+  font-size: 11px;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.loss-chart .axis-title {
+  fill: #374151;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.loss-chart path {
+  fill: none;
+  stroke: #1677ff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.loss-chart circle {
+  fill: #ffffff;
+  stroke: #1677ff;
+  stroke-width: 2;
+}
+
+.log-panel {
+  height: 224px;
+  padding: 10px;
+  overflow: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #e5e7eb;
+  font-family: Consolas, "SFMono-Regular", monospace;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.json-view {
+  max-height: 360px;
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #e5e7eb;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+@media (max-width: 1100px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar,
+  .content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .model-select {
+    min-width: 100%;
+  }
+
+  .training-monitor {
+    grid-template-columns: 1fr;
+  }
+}

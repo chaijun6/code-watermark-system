@@ -1,0 +1,11 @@
+frontend/node_modules/
+frontend/dist/
+backend/app/storage/
+logs/
+__pycache__/
+*.pyc
+scripts/
+outputs/
+docs/
+.conda/
+examples/puzzlemark_detection_queries_10.jsonl

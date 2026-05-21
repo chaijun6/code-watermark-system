@@ -1,0 +1,6 @@
+torch
+transformers==4.46.3
+peft
+accelerate
+sentencepiece
+urllib3<2
